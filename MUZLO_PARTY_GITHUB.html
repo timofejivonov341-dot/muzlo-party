@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b1b">
+<title>МУЗЛО PARTY — Тимофей Иванов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#48205c,transparent 35%),radial-gradient(circle at 90% 15%,#123b54,transparent 30%),#0d0916;color:#fff;font-family:Arial,sans-serif}.wrap{max-width:900px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.logo{font-size:27px;font-weight:1000}.logo span{color:#ff65ce}.date{background:#321b43;border:1px solid #8a58a4;border-radius:30px;padding:9px 13px}.hero,.panel{background:linear-gradient(145deg,#241a38,#151122);border:1px solid #ffffff20;border-radius:22px;padding:24px;margin:18px 0}.hero{text-align:center;background:linear-gradient(120deg,#39194d,#152b45)}h1{font-size:clamp(38px,8vw,70px);margin:14px 0;background:linear-gradient(90deg,#fff,#ff8bdc,#7ce8ff);color:transparent;background-clip:text}.muted{color:#c6bbd3;line-height:1.5}.author{color:#f3b8e4;font-weight:bold}.field{width:100%;max-width:480px;padding:15px;border-radius:12px;border:1px solid #ffffff40;background:#0e0a18;color:white;font-size:17px}.btn{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(100deg,#9349df,#e443ae);color:white;font-weight:bold;font-size:16px;cursor:pointer;margin:5px}.btn.alt{background:#ffffff14;border:1px solid #ffffff30}.btn:disabled{opacity:.5}.btn,.level,.answer{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.remove-player{cursor:pointer;padding:0 4px;font-size:20px}.players{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:15px}.tag{padding:9px 12px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff25}.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.level{background:#302342;color:white;text-align:left;border:1px solid #ffffff25;border-radius:16px;padding:18px;cursor:pointer}.level strong{display:block;font-size:19px;margin:8px 0}.hidden{display:none!important}.stats{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.pill{padding:8px 12px;background:#ffffff12;border-radius:30px;color:#e8d9f6}.progress{height:7px;background:#ffffff20;border-radius:9px;margin:16px 0;overflow:hidden}.progress div{height:100%;background:#ff62cb;width:0}.turn{text-align:center;font-size:26px;font-weight:bold;margin:18px 0}.music{text-align:center;padding:20px;background:linear-gradient(120deg,#302047,#17344d);border-radius:16px;margin:15px 0}.music a{display:inline-block;text-decoration:none}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{padding:16px;text-align:left;background:#332744;color:#fff;border:1px solid #ffffff25;border-radius:12px;font-weight:bold;cursor:pointer}.answer.good{background:#14513f}.answer.bad{background:#572536}.feedback{padding:15px;margin:14px 0;border-radius:12px;background:#ffffff12;line-height:1.5}.goodbox{border:1px solid #55dfa0}.badbox{border:1px solid #ff758b}.write{display:flex;gap:8px}.write input{flex:1;min-width:0}.scoreline{display:flex;justify-content:space-between;padding:12px;background:#ffffff10;border-radius:10px;margin:7px 0}.footer{text-align:center;color:#9e93ad;font-size:13px;padding:20px}
+@media(max-width:600px){.levels,.answers{grid-template-columns:1fr}.wrap{padding:12px}.hero,.panel{padding:18px}.write{flex-direction:column}}
+.tv .wrap{max-width:1300px}.tv .answer{font-size:22px;padding:23px}.tv .turn{font-size:40px}.tv .btn{font-size:20px;padding:18px}
+</style>
+</head>
+<body>
+<div class="wrap"><noscript><div class="feedback badbox">Для игры нужно разрешить JavaScript. Откройте страницу в Safari или Яндекс Браузере.</div></noscript>
+<header class="top"><div class="logo">МУЗЛО<span> PARTY</span></div><div class="date">✦ 5 ЯНВАРЯ ✦</div></header>
+<section class="hero"><div>МУЗЫКАЛЬНАЯ ВИКТОРИНА · БОЛЬШАЯ КОЛЛЕКЦИЯ ХИТОВ</div><h1>УГАДАЙ ХИТ!</h1><div class="pill">БЕТА-ВЕРСИЯ · 126 ПЕСЕН В БАЗЕ · 20 РАУНДОВ</div><p class="muted">Большая музыкальная викторина для компании: русские и зарубежные хиты, два уровня сложности и таблица результатов.</p><div class="author">Автор сайта — Тимофей Иванов</div></section>
+<section class="panel" id="home">
+<h2>👥 Добавить игроков</h2><p class="muted">Введите имя и нажмите большую кнопку ниже. Добавьте всех участников по очереди.</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><input class="field" id="name" placeholder="Имя игрока" maxlength="24" autocomplete="off"><button type="button" class="btn" id="addPlayerBtn">＋ Добавить игрока</button></div>
+<div class="players" id="players"><span class="muted">Пока игроков нет</span></div>
+<h2 style="text-align:center">Выберите сложность</h2>
+<div class="levels">
+<button type="button" class="level" id="easyBtn"><div style="font-size:30px">🎯</div><strong>Уровень 1 — Лёгкий</strong><span class="muted">4 варианта ответа · +1 балл</span></button>
+<button type="button" class="level" id="hardBtn"><div style="font-size:30px">🔥</div><strong>Уровень 2 — Сложный</strong><span class="muted">Напиши название сам · +2 балла</span></button>
+</div>
+<button type="button" class="btn alt" id="tvBtn">▣ Режим телевизора</button>
+</section>
+<section class="panel hidden" id="game">
+<div class="stats"><span class="pill" id="level"></span><span class="pill" id="round"></span><span class="pill" id="score"></span></div><div class="progress"><div id="bar"></div></div>
+<div class="turn" id="who"></div>
+<div class="music"><div style="font-size:45px">♫</div><b>Музыкальный фрагмент</b><p class="muted">В этой бета-версии собрана большая база вопросов. Аудио пока не подключено: добавим бесплатные записи с подходящей лицензией, чтобы название песни не раскрывалось заранее.</p><div class="pill">БЕТА · БЕЗ ВНЕШНИХ ССЫЛОК</div></div>
+<div class="turn">Как называется эта песня?</div><div class="answers" id="answers"></div>
+<div class="write hidden" id="write"><input class="field" id="typed" placeholder="Напиши название песни"><button type="button" class="btn" id="submitBtn">Ответить</button></div>
+<div class="feedback hidden" id="feedback"></div><div style="text-align:center"><button type="button" class="btn" id="next" disabled>Следующий ход →</button></div>
+<button type="button" class="btn alt" id="gameHomeBtn">← На главную</button>
+</section>
+<section class="panel hidden" id="result"><h2 style="text-align:center">🏆 Результаты игры</h2><div id="board"></div><div style="text-align:center"><button type="button" class="btn" id="againBtn">Играть ещё раз</button><button type="button" class="btn alt" id="resultHomeBtn">На главную</button></div></section>
+<div class="footer">МУЗЛО PARTY · БЕТА-ВЕРСИЯ · Создатель: Тимофей Иванов</div>
+</div>
+<script>
+
+const songs = [["Shape of You","Ed Sheeran",2017],["Believer","Imagine Dragons",2017],["Despacito","Luis Fonsi и Daddy Yankee",2017],["Faded","Alan Walker",2015],["Uptown Funk","Mark Ronson и Bruno Mars",2014],["Sorry","Justin Bieber",2015],["Chandelier","Sia",2014],["Stressed Out","Twenty One Pilots",2015],["Sugar","Maroon 5",2015],["Hello","Adele",2015],["The Nights","Avicii",2014],["Titanium","David Guetta и Sia",2011],["Rockstar","Post Malone",2017],["God's Plan","Drake",2018],["bad guy","Billie Eilish",2019],["Señorita","Shawn Mendes и Camila Cabello",2019],["Sweet but Psycho","Ava Max",2018],["Shallow","Lady Gaga и Bradley Cooper",2018],["Thunder","Imagine Dragons",2017],["Blinding Lights","The Weeknd",2019],["Dance Monkey","Tones and I",2019],["Havana","Camila Cabello",2017],["Counting Stars","OneRepublic",2013],["Wake Me Up","Avicii",2013],["Radioactive","Imagine Dragons",2012],["Lean On","Major Lazer и DJ Snake",2015],["This Is What You Came For","Calvin Harris и Rihanna",2016],["Cheap Thrills","Sia",2016],["Attention","Charlie Puth",2017],["Perfect","Ed Sheeran",2017],["Lovely","Billie Eilish и Khalid",2018],["Old Town Road","Lil Nas X",2019],["Watermelon Sugar","Harry Styles",2019],["Don't Start Now","Dua Lipa",2019],["Levitating","Dua Lipa",2020],["Memories","Maroon 5",2019],["Senorita","Shawn Mendes и Camila Cabello",2019],["Waka Waka","Shakira",2010],["Gangnam Style","PSY",2012],["Имя 505","Время и Стекло",2015],["Экспонат","Ленинград",2016],["Тает лёд","Грибы",2017],["Каждый раз","Монеточка",2018],["Life","Zivert",2018],["Skibidi","Little Big",2018],["Малый повзрослел","Макс Корж",2016],["I Got Love","MiyaGi и Эндшпиль",2016],["Сансара","Баста",2017],["Розовое вино","Feduk и Элджей",2017],["Грустный дэнс","Artik & Asti",2019],["Молния","Дима Билан",2018],["Покинула чат","Клава Кока",2020],["Маршрутка","IOWA",2014],["Самая самая","Егор Крид",2015],["Зима в сердце","Моя Мишель",2016],["Колыбельная","Мот",2017],["Плакала","KAZKA",2018],["Вите надо выйти","Элджей и Feduk",2017],["Медуза","MATRANG",2018],["Юность","Dabro",2020],["На часах ноль-ноль","Dabro",2020],["Тысячи зим","Дайте танк (!)",2017],["Корабли","Дайте танк (!)",2019],["Комета","JONY",2019],["Аллея","JONY",2020],["Лилии","Мальбэк и Сюзанна",2017],["Пьяное солнце","Алексеев",2015],["Океанами стали","Ани Лорак",2016],["Невозможное возможно","Дима Билан",2005],["Лондон","Александр Ревва",2015],["Минимал","Егор Крид",2016],["Будильник","Егор Крид",2015],["Мало тебя","SEREBRO",2013],["Перепутала","Клава Кока",2019],["Краш","Клава Кока и NILETTO",2020],["Любимка","NILETTO",2019],["Someone You Loved","Lewis Capaldi",2018],["Dance With Me","Serebro",2012],["Между нами любовь","Мот",2016],["Моя игра","Баста",2006],["Ламбада","T-Fest",2017],["Положение","Скриптонит",2015],["Кукла","Катя Лель",2003],["Останусь","Город 312",2006],["Всё, что тебя касается","Звери",2004],["Районы-кварталы","Звери",2004],["До скорой встречи","Звери",2004],["Нас не догонят","t.A.T.u.",2001],["Я сошла с ума","t.A.T.u.",2000],["Плакала","КАЗКА",2018],["Мой мармеладный","Катя Лель",2004],["Тополиный пух","Иванушки International",1998],["Крошка моя","Руки Вверх!",1998],["18 мне уже","Руки Вверх!",2001],["Он тебя целует","Руки Вверх!",2002],["Невеста","Григорий Лепс",2006],["Самый лучший день","Григорий Лепс",2011],["Рюмка водки на столе","Григорий Лепс",2002],["Я свободен","Кипелов",2003],["Кукла колдуна","Король и Шут",1999],["Лесник","Король и Шут",1997],["Выхода нет","Сплин",1998],["Моё сердце","Сплин",2001],["Прогулки по воде","Наутилус Помпилиус",1991],["Знаешь ли ты","МакSим",2006],["Ветром стать","МакSим",2007],["Мой рай","МакSим",2007],["Обернись","Градусы",2011],["Голая","Градусы",2011],["Режиссёр","Градусы",2011],["Всё зависит от нас самих","Градусы",2011],["Небо поможет нам","Макс Корж",2012],["Мотылёк","Макс Корж",2013],["Жить в кайф","Макс Корж",2013],["Малиновый закат","ЛСП",2016],["Монетка","Жуки",1999],["Батарейка","Жуки",1999],["Три полоски","Animal ДжаZ",2006],["Моя любовь","Мумий Тролль",2000],["Владивосток 2000","Мумий Тролль",1997],["Наследство","Би-2",2000],["Полковнику никто не пишет","Би-2",2000],["Мой рок-н-ролл","Би-2 и Чичерина",2001],["Седьмой лепесток","Hi-Fi",1999],["Беспризорник","Маша и Медведи",1997],["Дельфины","Мумий Тролль",1997]];
+let players = [];
+let difficulty = 1;
+let queue = [];
+let roundNo = 0;
+let turnNo = 0;
+let current = null;
+let answered = false;
+
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const shuffle = list => {
+  const copy = list.slice();
+  for (let i=copy.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+};
+function showOnly(id) {
+  ['home','game','result'].forEach(section => $(section).classList.toggle('hidden',section!==id));
+}
+function renderPlayers() {
+  const box=$('players');
+  if (!players.length) {
+    box.innerHTML='<span class="muted">Пока игроков нет</span>';
+    return;
+  }
+  box.innerHTML=players.map((player,index)=>
+    `<span class="tag">${escapeHTML(player.name)} · ${player.score} баллов <button type="button" class="remove-player" data-index="${index}" aria-label="Удалить игрока">×</button></span>`
+  ).join('');
+}
+function addPlayer() {
+  const input=$('name');
+  const name=input.value.trim();
+  if (!name) { alert('Сначала напишите имя игрока.'); input.focus(); return; }
+  if (players.some(player=>player.name.toLocaleLowerCase()===name.toLocaleLowerCase())) {
+    alert('Такой игрок уже есть. Введите другое имя.'); input.focus(); return;
+  }
+  players.push({name,score:0});
+  input.value='';
+  renderPlayers();
+  input.focus();
+}
+function begin(level) {
+  if (!players.length) { alert('Сначала добавьте хотя бы одного игрока.'); $('name').focus(); return; }
+  difficulty=level;
+  players.forEach(player=>player.score=0);
+  queue=shuffle(songs).slice(0,20);
+  roundNo=0;
+  turnNo=0;
+  $('level').textContent=level===1?'Лёгкий уровень · +1 балл':'Сложный уровень · +2 балла';
+  showOnly('game');
+  nextQuestion();
+}
+function nextQuestion() {
+  if (roundNo>=queue.length) { finish(); return; }
+  roundNo++;
+  current=queue[roundNo-1];
+  answered=false;
+  $('round').textContent=`Раунд ${roundNo} / ${queue.length}`;
+  $('score').textContent=`Всего баллов: ${players.reduce((sum,p)=>sum+p.score,0)}`;
+  $('bar').style.width=`${(roundNo-1)/queue.length*100}%`;
+  $('who').textContent=`Отвечает: ${players[turnNo].name}`;
+  $('feedback').className='feedback hidden';
+  $('feedback').textContent='';
+  $('next').disabled=true;
+  $('next').textContent=roundNo===queue.length?'Итоги игры →':'Следующий ход →';
+  $('answers').innerHTML='';
+  if (difficulty===1) {
+    $('answers').classList.remove('hidden');
+    $('write').classList.add('hidden');
+    const choices=shuffle([current,...shuffle(songs.filter(song=>song!==current)).slice(0,3)]);
+    choices.forEach((song,index)=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='answer';
+      button.textContent=['А. ','Б. ','В. ','Г. '][index]+song[0];
+      button.dataset.answerIndex=String(index);
+      button.addEventListener('click',()=>choose(song,button));
+      $('answers').appendChild(button);
+    });
+  } else {
+    $('answers').classList.add('hidden');
+    $('write').classList.remove('hidden');
+    $('typed').value='';
+    $('typed').focus();
+  }
+}
+function choose(song,button) {
+  if (answered) return;
+  const correct=song[0]===current[0] && song[1]===current[1];
+  [...$('answers').children].forEach(item=>{
+    item.disabled=true;
+    if (item.textContent.slice(3)===current[0]) item.classList.add('good');
+  });
+  if (!correct) button.classList.add('bad');
+  resolveAnswer(correct);
+}
+function normalize(value) {
+  return String(value).toLocaleLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/gi,'');
+}
+function checkWritten() {
+  if (answered) return;
+  const value=$('typed').value.trim();
+  if (!value) { $('typed').focus(); return; }
+  const guess=normalize(value), answer=normalize(current[0]);
+  resolveAnswer(guess===answer || (guess.length>=5 && answer.includes(guess)));
+}
+function resolveAnswer(correct) {
+  if (answered) return;
+  answered=true;
+  const points=difficulty===1?1:2;
+  if (correct) players[turnNo].score+=points;
+  $('score').textContent=`Всего баллов: ${players.reduce((sum,p)=>sum+p.score,0)}`;
+  $('feedback').className='feedback '+(correct?'goodbox':'badbox');
+  $('feedback').innerHTML=(correct?'✅ <b>Правильно!</b>':'❌ <b>Правильный ответ:</b>')+
+    `<br><b>${escapeHTML(current[0])}</b><br>Исполнитель: ${escapeHTML(current[1])} · ${current[2]} год.`+
+    (correct?`<br>Начислено ${points} балл(а).`:'<br>Баллы за этот раунд не начислены.');
+  $('next').disabled=false;
+  $('bar').style.width=`${roundNo/queue.length*100}%`;
+  renderPlayers();
+}
+function advance() {
+  if (!answered) return;
+  turnNo=(turnNo+1)%players.length;
+  nextQuestion();
+}
+function finish() {
+  showOnly('result');
+  const sorted=players.slice().sort((a,b)=>b.score-a.score);
+  $('board').innerHTML=sorted.map((player,index)=>
+    `<div class="scoreline"><b>${index===0?'🏆 ':`${index+1}. `}${escapeHTML(player.name)}</b><strong>${player.score} баллов</strong></div>`
+  ).join('');
+}
+function backHome() { showOnly('home'); }
+function again() { begin(difficulty); }
+
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if (!button) return;
+  try {
+    switch(button.id) {
+      case 'addPlayerBtn': addPlayer(); break;
+      case 'easyBtn': begin(1); break;
+      case 'hardBtn': begin(2); break;
+      case 'tvBtn': document.body.classList.toggle('tv'); break;
+      case 'submitBtn': checkWritten(); break;
+      case 'next': advance(); break;
+      case 'gameHomeBtn': backHome(); break;
+      case 'againBtn': again(); break;
+      case 'resultHomeBtn': backHome(); break;
+      default:
+        if (button.classList.contains('remove-player')) {
+          const index=Number(button.dataset.index);
+          if (Number.isInteger(index)) { players.splice(index,1); renderPlayers(); }
+        }
+    }
+  } catch(error) {
+    console.error('Ошибка МУЗЛО PARTY:',error);
+    alert('Произошла ошибка. Обновите страницу и попробуйте ещё раз.');
+  }
+});
+$('name').addEventListener('keydown',event=>{ if(event.key==='Enter') addPlayer(); });
+$('typed').addEventListener('keydown',event=>{ if(event.key==='Enter') checkWritten(); });
+renderPlayers();
+
+</script>
+</body></html>
